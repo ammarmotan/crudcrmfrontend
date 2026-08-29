@@ -1,0 +1,1673 @@
+/* ====== Reset & Variables ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+:root {
+  --primary: #000000;
+  --secondary: #111111;
+  --accent: #666666;
+  --light: #ffffff;
+  --light-gray: #f8f9fa;
+  --gray: #e9ecef;
+  --dark-gray: #6c757d;
+  --border: #dee2e6;
+  --success: #28a745;
+  --danger: #dc3545;
+  --warning: #ffc107;
+  --info: #17a2b8;
+
+  /* Theme-aware surface tokens (used across the app) */
+  --bg-body: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f8f9fa;
+  --bg-hover: #f8f9fa;
+  --text-main: #000000;
+  --text-muted: #6c757d;
+  --border-color: #dee2e6;
+  --shadow-color: rgba(0, 0, 0, 0.08);
+  --overlay-bg: rgba(0, 0, 0, 0.5);
+}
+
+:root[data-theme="dark"] {
+  --primary: #f5f5f5;
+  --secondary: #ffffff;
+  --accent: #b3b3b3;
+  --light: #1e1e1e;
+  --light-gray: #252525;
+  --gray: #333333;
+  --dark-gray: #a0a0a0;
+  --border: #3a3a3a;
+
+  --bg-body: #121212;
+  --bg-surface: #1e1e1e;
+  --bg-surface-alt: #252525;
+  --bg-hover: #2a2a2a;
+  --text-main: #f5f5f5;
+  --text-muted: #a0a0a0;
+  --border-color: #3a3a3a;
+  --shadow-color: rgba(0, 0, 0, 0.4);
+  --overlay-bg: rgba(0, 0, 0, 0.7);
+}
+
+body {
+  background: var(--bg-body);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.6;
+  font-size: 14px; /* Base font size for mobile */
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ====== Container ====== */
+.container {
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column; /* Mobile-first approach */
+  background: var(--bg-body);
+}
+
+/* ====== Sidebar ====== */
+.sidebar {
+  width: 100%; /* Full width on mobile */
+  background: var(--bg-surface);
+  padding: 0;
+  position: relative;
+  border-right: 1px solid var(--border-color);
+  box-shadow: 2px 0 20px var(--shadow-color);
+  z-index: 1000; /* Ensure sidebar stays on top */
+}
+
+.logo {
+  padding: 20px 15px; /* Reduced padding for mobile */
+  border-bottom: 1px solid var(--border-color);
+  background: var(--bg-surface);
+}
+
+.logo h2 {
+  font-size: 20px; /* Smaller on mobile */
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.5px;
+}
+
+.logo p {
+  color: var(--text-muted);
+  font-size: 12px; /* Smaller on mobile */
+  margin-top: 5px;
+  font-weight: 500;
+}
+
+.navLinks {
+  list-style: none;
+  padding: 15px 0; /* Reduced padding for mobile */
+  display: flex;
+  flex-direction: column;
+}
+
+.navLinks li {
+  margin: 4px 10px; /* Reduced margin for mobile */
+  border-radius: 8px; /* Slightly smaller radius */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.navLinks li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 3px;
+  background: var(--primary);
+  transform: scaleY(0);
+  transition: transform 0.3s ease;
+}
+
+.navLinks li:hover::before,
+.navLinks li.active::before {
+  transform: scaleY(1);
+}
+
+.navLinks li.active {
+  background: var(--bg-surface-alt);
+}
+
+.navLinks li a {
+  color: var(--text-main);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  padding: 12px 15px; /* Reduced padding for mobile */
+  font-weight: 500;
+  font-size: 13px; /* Smaller font for mobile */
+  transition: all 0.3s ease;
+}
+
+.navLinks li a i {
+  margin-right: 12px; /* Reduced margin for mobile */
+  font-size: 14px; /* Smaller icons for mobile */
+  width: 18px; /* Smaller width for mobile */
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.navLinks li.active a i {
+  color: var(--primary);
+}
+
+.navLinks li .badge {
+  background: var(--danger);
+  color: white;
+  padding: 3px 6px; /* Smaller padding for mobile */
+  border-radius: 10px; /* Slightly smaller radius */
+  font-size: 10px; /* Smaller font for mobile */
+  font-weight: 700;
+  margin-left: auto;
+}
+
+/* ====== Main Content ====== */
+.mainContent {
+  flex: 1;
+  padding: 20px; /* Reduced padding for mobile */
+  background: var(--bg-surface-alt);
+  position: relative;
+}
+
+/* ====== Header ====== */
+.header {
+  display: flex;
+  flex-direction: column; /* Stack on mobile */
+  gap: 15px; /* Add gap between stacked elements */
+  margin-bottom: 25px; /* Reduced margin for mobile */
+  padding-bottom: 20px; /* Reduced padding for mobile */
+  border-bottom: 1px solid var(--border-color);
+}
+
+.header h1 {
+  font-weight: 700;
+  font-size: 22px; /* Smaller on mobile */
+  color: var(--text-main);
+  letter-spacing: -0.5px;
+}
+
+.headerActions {
+  display: flex;
+  flex-direction: column; /* Stack on mobile */
+  gap: 15px; /* Add gap between stacked elements */
+  width: 100%;
+}
+
+.searchContainer {
+  position: relative;
+  width: 100%; /* Full width on mobile */
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  background: var(--bg-surface);
+  padding: 10px 15px; /* Reduced padding for mobile */
+  border-radius: 8px; /* Slightly smaller radius */
+  width: 100%; /* Full width on mobile */
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px var(--shadow-color); /* Reduced shadow */
+}
+
+.searchBox:focus-within {
+  border-color: var(--primary);
+  box-shadow: 0 2px 8px var(--shadow-color); /* Reduced shadow */
+}
+
+.searchBox input {
+  border: none;
+  background: transparent;
+  outline: none;
+  margin-left: 10px; /* Reduced margin for mobile */
+  width: 100%;
+  font-size: 13px; /* Smaller font for mobile */
+  color: var(--text-main);
+}
+
+.headerIcons {
+  display: flex;
+  gap: 8px; /* Reduced gap for mobile */
+  align-items: center;
+  justify-content: space-between; /* Distribute space evenly */
+  width: 100%;
+}
+
+.iconBtn {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  width: 38px; /* Smaller on mobile */
+  height: 38px; /* Smaller on mobile */
+  border-radius: 8px; /* Slightly smaller radius */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  box-shadow: 0 2px 6px var(--shadow-color); /* Reduced shadow */
+  flex: 1; /* Allow buttons to grow equally */
+  max-width: 45px; /* But not too large */
+}
+
+.iconBtn:hover {
+  background: var(--primary);
+  color: var(--bg-surface);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px var(--shadow-color); /* Reduced shadow */
+}
+
+.notificationBell::after {
+  content: '3';
+  position: absolute;
+  top: -4px; /* Adjusted for smaller button */
+  right: -4px; /* Adjusted for smaller button */
+  background: var(--danger);
+  color: white;
+  border-radius: 50%;
+  width: 16px; /* Smaller on mobile */
+  height: 16px; /* Smaller on mobile */
+  font-size: 10px; /* Smaller on mobile */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  background: var(--bg-surface);
+  padding: 6px 12px 6px 6px; /* Reduced padding for mobile */
+  border-radius: 10px; /* Slightly smaller radius */
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 6px var(--shadow-color); /* Reduced shadow */
+  width: 100%; /* Full width on mobile */
+  justify-content: center; /* Center content on mobile */
+}
+
+.userInfo:hover {
+  background: var(--bg-surface-alt);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px var(--shadow-color); /* Reduced shadow */
+}
+
+.userInfo img {
+  width: 32px; /* Smaller on mobile */
+  height: 32px; /* Smaller on mobile */
+  border-radius: 50%;
+  margin-right: 10px; /* Reduced margin for mobile */
+  border: 2px solid var(--border-color);
+  background: var(--gray);
+}
+
+.userDetails .name {
+  font-weight: 600;
+  font-size: 13px; /* Smaller on mobile */
+}
+
+.userDetails .role {
+  font-size: 11px; /* Smaller on mobile */
+  color: var(--text-muted);
+}
+
+/* ====== Stats Cards ====== */
+.statsContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* Smaller min-width for mobile */
+  gap: 15px; /* Reduced gap for mobile */
+  margin-bottom: 25px; /* Reduced margin for mobile */
+}
+
+.statCard {
+  background: var(--bg-surface);
+  border-radius: 12px; /* Slightly smaller radius */
+  padding: 20px; /* Reduced padding for mobile */
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px var(--shadow-color); /* Reduced shadow */
+}
+
+.statCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--primary);
+}
+
+.statCard:hover {
+  transform: translateY(-3px); /* Reduced transform for mobile */
+  box-shadow: 0 6px 20px var(--shadow-color); /* Reduced shadow */
+  border-color: var(--primary);
+}
+
+.statIcon {
+  width: 50px; /* Smaller on mobile */
+  height: 50px; /* Smaller on mobile */
+  border-radius: 10px; /* Slightly smaller radius */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px; /* Reduced margin for mobile */
+  font-size: 20px; /* Smaller on mobile */
+  color: var(--bg-surface);
+  background: var(--primary);
+  box-shadow: 0 4px 10px var(--shadow-color); /* Reduced shadow */
+}
+
+.statInfo {
+  flex: 1;
+}
+
+.statInfo h3 {
+  font-size: 12px; /* Smaller on mobile */
+  color: var(--text-muted);
+  margin-bottom: 6px; /* Reduced margin for mobile */
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.statInfo p {
+  font-size: 22px; /* Smaller on mobile */
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 4px; /* Reduced margin for mobile */
+}
+
+.statTrend {
+  display: flex;
+  align-items: center;
+  font-size: 11px; /* Smaller on mobile */
+  font-weight: 600;
+}
+
+.trendUp {
+  color: var(--success);
+}
+
+.trendDown {
+  color: var(--danger);
+}
+
+/* ====== Table ====== */
+.tableContainer {
+  background: var(--bg-surface);
+  border-radius: 12px; /* Slightly smaller radius */
+  padding: 20px; /* Reduced padding for mobile */
+  border: 1px solid var(--border-color);
+  margin-bottom: 25px; /* Reduced margin for mobile */
+  box-shadow: 0 4px 15px var(--shadow-color); /* Reduced shadow */
+  position: relative;
+  overflow: hidden;
+  overflow-x: auto; /* Allow horizontal scrolling on mobile */
+}
+
+.tableContainer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--primary);
+}
+
+.tableHeader {
+  display: flex;
+  flex-direction: column; /* Stack on mobile */
+  gap: 12px; /* Add gap between stacked elements */
+  margin-bottom: 20px; /* Reduced margin for mobile */
+}
+
+.tableHeader h2 {
+  color: var(--text-main);
+  font-weight: 700;
+  font-size: 18px; /* Smaller on mobile */
+}
+
+.tableActions {
+  display: flex;
+  gap: 8px; /* Reduced gap for mobile */
+  align-items: center;
+  flex-wrap: wrap; /* Allow wrapping on small screens */
+}
+
+.filterBtn {
+  background: var(--primary);
+  color: var(--bg-surface);
+  border: none;
+  padding: 8px 14px; /* Reduced padding for mobile */
+  border-radius: 8px; /* Slightly smaller radius */
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px; /* Reduced gap for mobile */
+  transition: all 0.3s ease;
+  font-size: 13px; /* Smaller on mobile */
+  box-shadow: 0 2px 6px var(--shadow-color); /* Reduced shadow */
+}
+
+.filterBtn:hover {
+  background: var(--secondary);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px var(--shadow-color); /* Reduced shadow */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px; /* Ensure table doesn't get too narrow */
+}
+
+table th {
+  background: var(--bg-surface-alt);
+  color: var(--text-main);
+  padding: 12px 15px; /* Reduced padding for mobile */
+  text-align: left;
+  font-weight: 600;
+  font-size: 12px; /* Smaller on mobile */
+  border-bottom: 2px solid var(--border-color);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+table td {
+  padding: 12px 15px; /* Reduced padding for mobile */
+  border-bottom: 1px solid var(--border-color);
+  font-size: 13px; /* Smaller on mobile */
+  color: var(--text-main);
+}
+
+table tr {
+  transition: all 0.3s ease;
+}
+
+table tr:hover {
+  background: var(--bg-hover);
+}
+
+.userCell {
+  display: flex;
+  align-items: center;
+}
+
+.userAvatar {
+  width: 32px; /* Smaller on mobile */
+  height: 32px; /* Smaller on mobile */
+  border-radius: 50%;
+  margin-right: 10px; /* Reduced margin for mobile */
+  background: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--bg-surface);
+  font-weight: 600;
+  font-size: 13px; /* Smaller on mobile */
+}
+
+.userDetail {
+  display: flex;
+  flex-direction: column;
+}
+
+.userName {
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.userId {
+  font-size: 11px; /* Smaller on mobile */
+  color: var(--text-muted);
+}
+
+.status {
+  padding: 5px 10px; /* Reduced padding for mobile */
+  border-radius: 15px; /* Slightly smaller radius */
+  font-size: 11px; /* Smaller on mobile */
+  font-weight: 600;
+  display: inline-block;
+}
+
+.status.active {
+  background: rgba(40, 167, 69, 0.1);
+  color: var(--success);
+  border: 1px solid rgba(40, 167, 69, 0.2);
+}
+
+.status.inactive {
+  background: rgba(220, 53, 69, 0.1);
+  color: var(--danger);
+  border: 1px solid rgba(220, 53, 69, 0.2);
+}
+
+.status.pending {
+  background: rgba(255, 193, 7, 0.1);
+  color: var(--warning);
+  border: 1px solid rgba(255, 193, 7, 0.2);
+}
+
+.roleBadge {
+  padding: 4px 8px; /* Reduced padding for mobile */
+  border-radius: 8px; /* Slightly smaller radius */
+  font-size: 10px; /* Smaller on mobile */
+  font-weight: 600;
+  display: inline-block;
+}
+
+.roleAdmin {
+  background: rgba(23, 162, 184, 0.1);
+  color: var(--info);
+  border: 1px solid rgba(23, 162, 184, 0.2);
+}
+
+.roleUser {
+  background: rgba(108, 117, 125, 0.1);
+  color: var(--text-muted);
+  border: 1px solid rgba(108, 117, 125, 0.2);
+}
+
+.roleModerator {
+  background: rgba(40, 167, 69, 0.1);
+  color: var(--success);
+  border: 1px solid rgba(40, 167, 69, 0.2);
+}
+
+.actionButtons {
+  display: flex;
+  gap: 4px; /* Reduced gap for mobile */
+  flex-wrap: wrap; /* Allow wrapping on small screens */
+}
+
+.actionButtons button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px; /* Reduced padding for mobile */
+  border-radius: 6px; /* Slightly smaller radius */
+  transition: all 0.3s ease;
+  font-size: 13px; /* Smaller on mobile */
+  width: 28px; /* Smaller on mobile */
+  height: 28px; /* Smaller on mobile */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.editBtn {
+  color: var(--text-muted);
+  background: rgba(108, 117, 125, 0.1);
+  border: 1px solid rgba(108, 117, 125, 0.2);
+}
+
+.editBtn:hover {
+  background: var(--primary);
+  color: var(--bg-surface);
+  transform: scale(1.05); /* Reduced transform for mobile */
+}
+
+.deleteBtn {
+  color: var(--danger);
+  background: rgba(220, 53, 69, 0.1);
+  border: 1px solid rgba(220, 53, 69, 0.2);
+}
+
+.deleteBtn:hover {
+  background: var(--danger);
+  color: white;
+  transform: scale(1.05); /* Reduced transform for mobile */
+}
+
+.viewBtn {
+  color: var(--info);
+  background: rgba(23, 162, 184, 0.1);
+  border: 1px solid rgba(23, 162, 184, 0.2);
+}
+
+.viewBtn:hover {
+  background: var(--info);
+  color: white;
+  transform: scale(1.05); /* Reduced transform for mobile */
+}
+
+/* ====== Add User Button ====== */
+.addUserContainer {
+  display: flex;
+  justify-content: center;
+}
+
+.addUserBtn {
+  background: var(--primary);
+  color: var(--bg-surface);
+  border: none;
+  padding: 12px 25px; /* Reduced padding for mobile */
+  border-radius: 10px; /* Slightly smaller radius */
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px; /* Reduced gap for mobile */
+  font-size: 14px; /* Smaller on mobile */
+  box-shadow: 0 4px 12px var(--shadow-color); /* Reduced shadow */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  letter-spacing: 0.3px;
+}
+
+.addUserBtn:hover {
+  background: var(--secondary);
+  transform: translateY(-2px); /* Reduced transform for mobile */
+  box-shadow: 0 6px 15px var(--shadow-color); /* Reduced shadow */
+}
+
+/* ====== Quick Actions ====== */
+.quickActions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* Smaller min-width for mobile */
+  gap: 12px; /* Reduced gap for mobile */
+  margin-bottom: 25px; /* Reduced margin for mobile */
+}
+
+.actionCard {
+  background: var(--bg-surface);
+  padding: 18px; /* Reduced padding for mobile */
+  border-radius: 10px; /* Slightly smaller radius */
+  text-align: center;
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0 3px 8px var(--shadow-color); /* Reduced shadow */
+  color: var(--text-main);
+}
+
+.actionCard:hover {
+  transform: translateY(-3px); /* Reduced transform for mobile */
+  box-shadow: 0 6px 15px var(--shadow-color); /* Reduced shadow */
+  border-color: var(--primary);
+}
+
+.actionCard i {
+  font-size: 20px; /* Smaller on mobile */
+  margin-bottom: 10px; /* Reduced margin for mobile */
+  color: var(--primary);
+}
+
+.actionCard h4 {
+  font-size: 13px; /* Smaller on mobile */
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+/* ====== Modal ====== */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: var(--overlay-bg);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  padding: 15px; /* Add padding for mobile */
+}
+
+.modal {
+  background: var(--bg-surface-alt);
+  width: 100%; /* Full width on mobile */
+  max-width: 500px; /* Limit max width */
+  border-radius: 10px; /* Slightly smaller radius */
+  padding: 15px; /* Reduced padding for mobile */
+  box-shadow: 0 4px 15px var(--shadow-color); /* Reduced shadow */
+  animation: fadeIn 0.3s ease;
+}
+
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-main);
+  margin-bottom: 15px; /* Add margin for mobile */
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  color: var(--text-main);
+  font-size: 18px; /* Smaller on mobile */
+  cursor: pointer;
+}
+
+.modalForm {
+  margin-top: 15px;
+}
+
+.formGroup {
+  margin-bottom: 12px; /* Reduced margin for mobile */
+  display: flex;
+  flex-direction: column;
+}
+
+.formGroup label {
+  font-weight: 600;
+  margin-bottom: 5px;
+  color: var(--text-main);
+  font-size: 13px; /* Smaller on mobile */
+}
+
+.formGroup input,
+.formGroup select {
+  padding: 8px 10px; /* Reduced padding for mobile */
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 13px; /* Smaller on mobile */
+  background: var(--bg-surface);
+  color: var(--text-main);
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px; /* Reduced gap for mobile */
+  margin-top: 15px; /* Add margin for mobile */
+}
+
+.cancelBtn, .submitBtn {
+  background: var(--primary);
+  color: var(--bg-surface);
+  border: none;
+  padding: 8px 14px; /* Reduced padding for mobile */
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px; /* Smaller on mobile */
+  transition: all 0.3s ease;
+}
+
+.cancelBtn:hover, .submitBtn:hover {
+  background: var(--secondary);
+  transform: translateY(-1px); /* Reduced transform for mobile */
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(-15px);} /* Reduced transform for mobile */
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* ====== Pagination ====== */
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin-top: 15px;
+  gap: 4px; /* Reduced gap for mobile */
+  flex-wrap: wrap; /* Allow wrapping on small screens */
+}
+
+.pagination button {
+  padding: 5px 10px; /* Reduced padding for mobile */
+  border: none;
+  border-radius: 4px; /* Slightly smaller radius */
+  background: var(--bg-surface-alt);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 12px; /* Smaller on mobile */
+}
+
+.pagination button:hover {
+  background: #007bff;
+  color: #fff;
+}
+
+.activePage {
+  background: #007bff !important;
+  color: white !important;
+  font-weight: bold;
+}
+
+/* ====== Notification Bell ====== */
+.notificationBell {
+  position: relative;
+  width: 38px; /* Smaller on mobile */
+  height: 38px; /* Smaller on mobile */
+  background: var(--bg-surface);
+  border-radius: 10px; /* Slightly smaller radius */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 6px var(--shadow-color); /* Reduced shadow */
+}
+
+.notificationBell:hover {
+  transform: scale(1.05);
+}
+
+/* 🔴 Red badge using ::after */
+.notificationBell::after {
+  content: attr(data-count);
+  position: absolute;
+  top: -5px; /* Adjusted for smaller button */
+  right: -5px; /* Adjusted for smaller button */
+  background: #e60023;
+  color: #fff;
+  font-size: 11px; /* Smaller on mobile */
+  font-weight: 600;
+  width: 18px; /* Smaller on mobile */
+  height: 18px; /* Smaller on mobile */
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 4px rgba(0,0,0,0.2); /* Reduced shadow */
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.25s ease;
+}
+
+/* 🔹 Show when count > 0 */
+.notificationBell[data-count]:not([data-count="0"])::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* 🔽 Notification Dropdown */
+.notificationDropdown {
+  position: absolute;
+  top: 50px; /* Adjusted for smaller button */
+  right: 0;
+  width: 300px; /* Slightly smaller for mobile */
+  max-width: 90vw; /* Don't exceed viewport width */
+  background: var(--bg-surface);
+  border-radius: 12px; /* Slightly smaller radius */
+  box-shadow: 0 5px 20px var(--shadow-color); /* Reduced shadow */
+  padding: 12px 0; /* Reduced padding for mobile */
+  z-index: 100;
+  animation: dropdownFade 0.3s ease;
+  overflow: hidden;
+}
+
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-8px); /* Reduced transform for mobile */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.notificationDropdown h4 {
+  font-size: 15px; /* Smaller on mobile */
+  font-weight: 600;
+  margin: 0;
+  padding: 8px 15px; /* Reduced padding for mobile */
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-main);
+}
+
+.notificationDropdown p {
+  padding: 12px 15px; /* Reduced padding for mobile */
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px; /* Smaller on mobile */
+  margin: 0;
+}
+
+/* 🔔 Each notification item */
+.notificationItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px; /* Reduced gap for mobile */
+  padding: 10px 15px; /* Reduced padding for mobile */
+  transition: background 0.25s ease;
+  cursor: pointer;
+}
+
+.notificationItem:hover {
+  background: var(--bg-hover);
+}
+
+.notificationItem i {
+  font-size: 20px; /* Smaller on mobile */
+  color: #e60023;
+  flex-shrink: 0;
+}
+
+.notificationItem p {
+  color: var(--text-main);
+  font-size: 13px; /* Smaller on mobile */
+  margin: 0;
+}
+
+.notificationItem span {
+  display: block;
+  color: var(--text-muted);
+  font-size: 11px; /* Smaller on mobile */
+  margin-top: 2px; /* Reduced margin for mobile */
+}
+
+/* 🔹 Scrollbar for many notifications */
+.notificationDropdown::-webkit-scrollbar {
+  width: 4px; /* Smaller on mobile */
+}
+
+.notificationDropdown::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 8px; /* Slightly smaller radius */
+}
+
+.notificationDropdown {
+  max-height: 280px; /* Slightly smaller for mobile */
+  overflow-y: auto;
+}
+
+/* ====== Instruction Overlay ====== */
+.instructionOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(5px);
+  padding: 15px; /* Add padding for mobile */
+}
+
+.instructionModal {
+  background: var(--bg-surface);
+  color: var(--text-main);
+  padding: 20px; /* Reduced padding for mobile */
+  border-radius: 12px; /* Slightly smaller radius */
+  width: 100%; /* Full width on mobile */
+  max-width: 500px; /* Limit max width */
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.4); /* Reduced shadow */
+  text-align: center;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.instructionModal h2 {
+  margin-bottom: 12px; /* Reduced margin for mobile */
+  color: #ff2c2c;
+  font-size: 20px; /* Smaller on mobile */
+}
+
+.instructionButtons {
+  margin-top: 15px; /* Reduced margin for mobile */
+  display: flex;
+  justify-content: space-between;
+  gap: 10px; /* Add gap for mobile */
+}
+
+.instructionButtons button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 6px; /* Slightly smaller radius */
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 13px; /* Smaller on mobile */
+  flex: 1; /* Equal width buttons */
+}
+
+.skipBtn {
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.backBtn {
+  background: var(--primary);
+  color: var(--bg-surface);
+}
+
+.nextBtn {
+  background: #ff2c2c;
+  color: #fff;
+}
+
+.nextBtn:hover {
+  background: #ff4444;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); } /* Reduced transform for mobile */
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ====== Charts ====== */
+.chartsContainer {
+  display: grid;
+  grid-template-columns: 1fr; /* Single column on mobile */
+  gap: 20px; /* Reduced gap for mobile */
+  padding: 15px; /* Reduced padding for mobile */
+}
+
+.chartCard {
+  background: var(--bg-surface);
+  border-radius: 15px; /* Slightly smaller radius */
+  padding: 20px; /* Reduced padding for mobile */
+  box-shadow: 0 4px 15px var(--shadow-color); /* Reduced shadow */
+  transition: all 0.3s ease;
+  color: var(--text-main);
+}
+
+.chartCard:hover {
+  transform: translateY(-3px); /* Reduced transform for mobile */
+  box-shadow: 0 6px 20px var(--shadow-color); /* Reduced shadow */
+}
+
+.chartCard h3 {
+  font-size: 1.1rem; /* Smaller on mobile */
+  margin-bottom: 12px; /* Reduced margin for mobile */
+  color: var(--text-main);
+}
+
+/* ====== Responsive Breakpoints ====== */
+
+/* Small devices (landscape phones, 576px and up) */
+@media (min-width: 576px) {
+  body {
+    font-size: 15px; /* Slightly larger base font */
+  }
+  
+  .sidebar {
+    width: 240px; /* Fixed width for sidebar */
+  }
+  
+  .container {
+    flex-direction: row; /* Sidebar + main content layout */
+  }
+  
+  .mainContent {
+    padding: 25px; /* Increased padding */
+  }
+  
+  .header {
+    flex-direction: row; /* Horizontal layout */
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .headerActions {
+    flex-direction: row; /* Horizontal layout */
+    width: auto; /* Reset width */
+  }
+  
+  .searchContainer {
+    width: auto; /* Reset width */
+  }
+  
+  .searchBox {
+    width: 250px; /* Fixed width */
+  }
+  
+  .headerIcons {
+    width: auto; /* Reset width */
+    justify-content: flex-start; /* Reset justification */
+  }
+  
+  .iconBtn {
+    flex: none; /* Reset flex */
+    max-width: none; /* Reset max-width */
+  }
+  
+  .userInfo {
+    width: auto; /* Reset width */
+    justify-content: flex-start; /* Reset justification */
+  }
+  
+  .tableHeader {
+    flex-direction: row; /* Horizontal layout */
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .chartsContainer {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Two columns when possible */
+  }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) {
+  body {
+    font-size: 16px; /* Standard base font */
+  }
+  
+  .sidebar {
+    width: 280px; /* Wider sidebar */
+  }
+  
+  .logo {
+    padding: 30px 25px; /* Original padding */
+  }
+  
+  .logo h2 {
+    font-size: 24px; /* Original size */
+  }
+  
+  .logo p {
+    font-size: 13px; /* Original size */
+  }
+  
+  .navLinks {
+    padding: 25px 0; /* Original padding */
+  }
+  
+  .navLinks li {
+    margin: 6px 20px; /* Original margin */
+  }
+  
+  .navLinks li a {
+    padding: 14px 20px; /* Original padding */
+    font-size: 14px; /* Original size */
+  }
+  
+  .navLinks li a i {
+    margin-right: 15px; /* Original margin */
+    font-size: 16px; /* Original size */
+    width: 20px; /* Original width */
+  }
+  
+  .navLinks li .badge {
+    padding: 4px 8px; /* Original padding */
+    font-size: 11px; /* Original size */
+  }
+  
+  .mainContent {
+    padding: 30px; /* Original padding */
+  }
+  
+  .header {
+    margin-bottom: 35px; /* Original margin */
+    padding-bottom: 25px; /* Original padding */
+  }
+  
+  .header h1 {
+    font-size: 28px; /* Original size */
+  }
+  
+  .headerActions {
+    gap: 20px; /* Original gap */
+  }
+  
+  .searchBox {
+    padding: 12px 20px; /* Original padding */
+    border-radius: 10px; /* Original radius */
+    width: 300px; /* Original width */
+    box-shadow: 0 2px 8px var(--shadow-color); /* Original shadow */
+  }
+  
+  .searchBox:focus-within {
+    box-shadow: 0 2px 12px var(--shadow-color); /* Original shadow */
+  }
+  
+  .searchBox input {
+    margin-left: 12px; /* Original margin */
+    font-size: 14px; /* Original size */
+  }
+  
+  .headerIcons {
+    gap: 12px; /* Original gap */
+  }
+  
+  .iconBtn {
+    width: 42px; /* Original size */
+    height: 42px; /* Original size */
+    border-radius: 10px; /* Original radius */
+    box-shadow: 0 2px 8px var(--shadow-color); /* Original shadow */
+  }
+  
+  .iconBtn:hover {
+    transform: translateY(-2px); /* Original transform */
+    box-shadow: 0 4px 12px var(--shadow-color); /* Original shadow */
+  }
+  
+  .notificationBell::after {
+    top: -5px; /* Original position */
+    right: -5px; /* Original position */
+    width: 18px; /* Original size */
+    height: 18px; /* Original size */
+    font-size: 11px; /* Original size */
+  }
+  
+  .userInfo {
+    padding: 8px 15px 8px 8px; /* Original padding */
+    border-radius: 12px; /* Original radius */
+    box-shadow: 0 2px 8px var(--shadow-color); /* Original shadow */
+  }
+  
+  .userInfo:hover {
+    transform: translateY(-2px); /* Original transform */
+    box-shadow: 0 4px 12px var(--shadow-color); /* Original shadow */
+  }
+  
+  .userInfo img {
+    width: 38px; /* Original size */
+    height: 38px; /* Original size */
+    margin-right: 12px; /* Original margin */
+  }
+  
+  .userDetails .name {
+    font-size: 14px; /* Original size */
+  }
+  
+  .userDetails .role {
+    font-size: 12px; /* Original size */
+  }
+  
+  .statsContainer {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* Original min-width */
+    gap: 20px; /* Original gap */
+    margin-bottom: 35px; /* Original margin */
+  }
+  
+  .statCard {
+    border-radius: 16px; /* Original radius */
+    padding: 25px; /* Original padding */
+    box-shadow: 0 4px 20px var(--shadow-color); /* Original shadow */
+  }
+  
+  .statCard:hover {
+    transform: translateY(-5px); /* Original transform */
+    box-shadow: 0 8px 30px var(--shadow-color); /* Original shadow */
+  }
+  
+  .statIcon {
+    width: 60px; /* Original size */
+    height: 60px; /* Original size */
+    border-radius: 14px; /* Original radius */
+    margin-right: 20px; /* Original margin */
+    font-size: 24px; /* Original size */
+    box-shadow: 0 4px 12px var(--shadow-color); /* Original shadow */
+  }
+  
+  .statInfo h3 {
+    font-size: 13px; /* Original size */
+    margin-bottom: 8px; /* Original margin */
+  }
+  
+  .statInfo p {
+    font-size: 28px; /* Original size */
+    margin-bottom: 5px; /* Original margin */
+  }
+  
+  .statTrend {
+    font-size: 12px; /* Original size */
+  }
+  
+  .tableContainer {
+    border-radius: 16px; /* Original radius */
+    padding: 30px; /* Original padding */
+    margin-bottom: 30px; /* Original margin */
+    box-shadow: 0 4px 20px var(--shadow-color); /* Original shadow */
+  }
+  
+  .tableHeader {
+    flex-direction: row; /* Horizontal layout */
+    margin-bottom: 25px; /* Original margin */
+  }
+  
+  .tableHeader h2 {
+    font-size: 20px; /* Original size */
+  }
+  
+  .tableActions {
+    gap: 12px; /* Original gap */
+  }
+  
+  .filterBtn {
+    padding: 10px 18px; /* Original padding */
+    border-radius: 10px; /* Original radius */
+    font-size: 14px; /* Original size */
+    box-shadow: 0 2px 8px var(--shadow-color); /* Original shadow */
+  }
+  
+  .filterBtn:hover {
+    transform: translateY(-2px); /* Original transform */
+    box-shadow: 0 4px 12px var(--shadow-color); /* Original shadow */
+  }
+  
+  table th {
+    padding: 16px 20px; /* Original padding */
+    font-size: 13px; /* Original size */
+  }
+  
+  table td {
+    padding: 16px 20px; /* Original padding */
+    font-size: 14px; /* Original size */
+  }
+  
+  .userAvatar {
+    width: 36px; /* Original size */
+    height: 36px; /* Original size */
+    margin-right: 12px; /* Original margin */
+    font-size: 14px; /* Original size */
+  }
+  
+  .userId {
+    font-size: 12px; /* Original size */
+  }
+  
+  .status {
+    padding: 6px 12px; /* Original padding */
+    border-radius: 20px; /* Original radius */
+    font-size: 12px; /* Original size */
+  }
+  
+  .roleBadge {
+    padding: 5px 10px; /* Original padding */
+    border-radius: 10px; /* Original radius */
+    font-size: 11px; /* Original size */
+  }
+  
+  .actionButtons {
+    gap: 6px; /* Original gap */
+  }
+  
+  .actionButtons button {
+    padding: 6px; /* Original padding */
+    border-radius: 8px; /* Original radius */
+    font-size: 14px; /* Original size */
+    width: 32px; /* Original size */
+    height: 32px; /* Original size */
+  }
+  
+  .editBtn:hover,
+  .deleteBtn:hover,
+  .viewBtn:hover {
+    transform: scale(1.1); /* Original transform */
+  }
+  
+  .addUserBtn {
+    padding: 14px 30px; /* Original padding */
+    border-radius: 12px; /* Original radius */
+    font-size: 15px; /* Original size */
+    box-shadow: 0 4px 15px var(--shadow-color); /* Original shadow */
+  }
+  
+  .addUserBtn:hover {
+    transform: translateY(-3px); /* Original transform */
+    box-shadow: 0 6px 20px var(--shadow-color); /* Original shadow */
+  }
+  
+  .quickActions {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* Original min-width */
+    gap: 18px; /* Original gap */
+    margin-bottom: 30px; /* Original margin */
+  }
+  
+  .actionCard {
+    padding: 22px; /* Original padding */
+    border-radius: 14px; /* Original radius */
+    box-shadow: 0 3px 12px var(--shadow-color); /* Original shadow */
+  }
+  
+  .actionCard:hover {
+    transform: translateY(-4px); /* Original transform */
+    box-shadow: 0 6px 20px var(--shadow-color); /* Original shadow */
+  }
+  
+  .actionCard i {
+    font-size: 22px; /* Original size */
+    margin-bottom: 12px; /* Original margin */
+  }
+  
+  .actionCard h4 {
+    font-size: 14px; /* Original size */
+  }
+  
+  .modal {
+    padding: 20px; /* Original padding */
+    border-radius: 12px; /* Original radius */
+    box-shadow: 0 4px 20px var(--shadow-color); /* Original shadow */
+  }
+  
+  .modalHeader {
+    margin-bottom: 0; /* Reset margin */
+  }
+  
+  .closeBtn {
+    font-size: 20px; /* Original size */
+  }
+  
+  .formGroup {
+    margin-bottom: 15px; /* Original margin */
+  }
+  
+  .formGroup label {
+    font-size: 14px; /* Original size */
+  }
+  
+  .formGroup input,
+  .formGroup select {
+    padding: 10px; /* Original padding */
+    font-size: 14px; /* Original size */
+  }
+  
+  .modalActions {
+    gap: 10px; /* Original gap */
+    margin-top: 0; /* Reset margin */
+  }
+  
+  .cancelBtn, .submitBtn {
+    padding: 8px 14px; /* Original padding */
+    font-size: 14px; /* Original size */
+  }
+  
+  .cancelBtn:hover, .submitBtn:hover {
+    transform: translateY(-2px); /* Original transform */
+  }
+  
+  @keyframes fadeIn {
+    from {transform: translateY(-20px);} /* Original transform */
+    to {transform: translateY(0);}
+  }
+  
+  .pagination {
+    gap: 5px; /* Original gap */
+  }
+  
+  .pagination button {
+    padding: 6px 12px; /* Original padding */
+    border-radius: 5px; /* Original radius */
+    font-size: 14px; /* Original size */
+  }
+  
+  .notificationBell {
+    width: 45px; /* Original size */
+    height: 45px; /* Original size */
+    border-radius: 12px; /* Original radius */
+    box-shadow: 0 0 8px var(--shadow-color); /* Original shadow */
+  }
+  
+  .notificationBell::after {
+    top: -6px; /* Original position */
+    right: -6px; /* Original position */
+    font-size: 13px; /* Original size */
+    width: 22px; /* Original size */
+    height: 22px; /* Original size */
+    box-shadow: 0 0 5px rgba(0,0,0,0.2); /* Original shadow */
+  }
+  
+  .notificationDropdown {
+    top: 60px; /* Original position */
+    width: 330px; /* Original width */
+    border-radius: 15px; /* Original radius */
+    box-shadow: 0 5px 25px var(--shadow-color); /* Original shadow */
+    padding: 15px 0; /* Original padding */
+  }
+  
+  @keyframes dropdownFade {
+    from {
+      transform: translateY(-10px); /* Original transform */
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  
+  .notificationDropdown h4 {
+    font-size: 16px; /* Original size */
+    padding: 10px 20px; /* Original padding */
+  }
+  
+  .notificationDropdown p {
+    padding: 15px 20px; /* Original padding */
+    font-size: 14px; /* Original size */
+  }
+  
+  .notificationItem {
+    gap: 12px; /* Original gap */
+    padding: 12px 18px; /* Original padding */
+  }
+  
+  .notificationItem i {
+    font-size: 22px; /* Original size */
+  }
+  
+  .notificationItem p {
+    font-size: 14px; /* Original size */
+  }
+  
+  .notificationItem span {
+    font-size: 12px; /* Original size */
+    margin-top: 3px; /* Original margin */
+  }
+  
+  .notificationDropdown::-webkit-scrollbar {
+    width: 6px; /* Original size */
+  }
+  
+  .notificationDropdown::-webkit-scrollbar-thumb {
+    border-radius: 10px; /* Original radius */
+  }
+  
+  .notificationDropdown {
+    max-height: 320px; /* Original height */
+  }
+  
+  .instructionModal {
+    padding: 30px; /* Original padding */
+    border-radius: 15px; /* Original radius */
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.4); /* Original shadow */
+  }
+  
+  .instructionModal h2 {
+    margin-bottom: 15px; /* Original margin */
+    font-size: 24px; /* Original size */
+  }
+  
+  .instructionButtons {
+    margin-top: 20px; /* Original margin */
+    gap: 0; /* Reset gap */
+  }
+  
+  .instructionButtons button {
+    padding: 8px 15px; /* Original padding */
+    border-radius: 8px; /* Original radius */
+    font-size: 14px; /* Original size */
+    flex: none; /* Reset flex */
+  }
+  
+  @keyframes fadeIn {
+    from { transform: scale(0.9); } /* Original transform */
+    to { transform: scale(1); }
+  }
+  
+  .chartsContainer {
+    grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); /* Original min-width */
+    gap: 25px; /* Original gap */
+    padding: 20px; /* Original padding */
+  }
+  
+  .chartCard {
+    border-radius: 20px; /* Original radius */
+    padding: 25px; /* Original padding */
+    box-shadow: 0 4px 20px var(--shadow-color); /* Original shadow */
+  }
+  
+  .chartCard:hover {
+    transform: translateY(-5px); /* Original transform */
+    box-shadow: 0 6px 25px var(--shadow-color); /* Original shadow */
+  }
+  
+  .chartCard h3 {
+    font-size: 1.2rem; /* Original size */
+    margin-bottom: 15px; /* Original margin */
+  }
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+  .container {
+    flex-direction: row; /* Ensure row layout */
+  }
+  
+  .sidebar {
+    width: 280px; /* Ensure full width */
+  }
+  
+  .navLinks {
+    display: block; /* Ensure vertical layout */
+    overflow-x: visible; /* Reset overflow */
+    padding: 25px 0; /* Original padding */
+  }
+  
+  .navLinks li {
+    flex: none; /* Reset flex */
+    margin: 6px 20px; /* Original margin */
+  }
+  
+  .mainContent {
+    padding: 30px; /* Original padding */
+  }
+  
+  .searchBox {
+    width: 300px; /* Original width */
+  }
+  
+  .statsContainer {
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* Original min-width */
+  }
+  
+  .quickActions {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* Original min-width */
+  }
+}
+
+/* Extra large devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) {
+  .sidebar {
+    width: 280px; /* Original width */
+  }
+  
+  .mainContent {
+    padding: 30px; /* Original padding */
+  }
+  
+  .header h1 {
+    font-size: 28px; /* Original size */
+  }
+}
